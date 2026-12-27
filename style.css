@@ -329,4 +329,13 @@ body, .site-header { background: #FBF9F4; color: var(--ink); }
 .form-field input, .form-field textarea { border-color: #6E8F7E; }
 .form-field input::placeholder, .form-field textarea::placeholder { color: #5C6F67; font-size: 16px; }
 
+/* ===== Formulaire de contact (page Contact) ===== */
+.contact-form { display: flex; flex-direction: column; margin: 4px 0 8px; }
+.contact-form .form-field { margin-bottom: 0; }
+.contact-form .form-grid { gap: 18px; margin-bottom: 18px; }
+.contact-form .button { align-self: flex-start; }
+.contact-form textarea { min-height: 150px; }
+.form-success h3 { font-size: 22px; }
+@media (max-width: 640px) { .contact-form .button { width: 100%; } }
+
 [hidden]{display:none!important}
