@@ -1,4 +1,4 @@
-(function () {
+     (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
 
@@ -8,6 +8,25 @@
   var errorBox = document.getElementById('cf-error');
   var submitButton = document.getElementById('cf-submit');
   var successBox = document.getElementById('cf-success');
+
+  // Vérification anti-robot Cloudflare Turnstile (active si la clé de site est renseignée)
+  var siteKey = window.TURNSTILE_SITE_KEY;
+  var widgetId = null;
+  var token = '';
+  if (siteKey) {
+    window.onTurnstileLoad = function () {
+      widgetId = window.turnstile.render('#cf-turnstile', {
+        sitekey: siteKey,
+        language: 'fr',
+        callback: function (t) { token = t; },
+        'expired-callback': function () { token = ''; }
+      });
+    };
+    var script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+    script.async = true;
+    document.head.appendChild(script);
+  }
 
   function showError(message) {
     errorBox.textContent = message;
@@ -42,7 +61,8 @@
       email: getValue('cf-email'),
       company: getValue('cf-company'),
       phone: getValue('cf-phone'),
-      message: getValue('cf-message')
+      message: getValue('cf-message'),
+      website: getValue('cf-website')
     };
 
     var validationError = validate(fields);
@@ -50,6 +70,12 @@
       showError(validationError);
       return;
     }
+
+    if (siteKey && !token) {
+      showError('Merci de patienter pendant la vérification anti-robot, puis réessayez.');
+      return;
+    }
+    fields.token = token;
 
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
       showError("L'envoi n'est pas encore configuré. Écrivez-moi directement à contact@rserenite.fr.");
@@ -82,6 +108,8 @@
         successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
       })
       .catch(function () {
+        // un jeton Turnstile ne sert qu'une fois
+        if (widgetId !== null) { token = ''; window.turnstile.reset(widgetId); }
         submitButton.disabled = false;
         submitButton.innerHTML = originalLabel;
         showError("Une erreur est survenue lors de l'envoi. Réessayez ou écrivez-moi à contact@rserenite.fr.");
