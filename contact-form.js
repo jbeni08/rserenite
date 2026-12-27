@@ -78,7 +78,7 @@
     fields.token = token;
 
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-      showError("L'envoi n'est pas encore configuré. Écrivez-moi directement à contact@rserenite.fr.");
+      showError("L'envoi n'est pas encore configuré. Utilisez le bouton « Préférer un e-mail ? » ci-dessous.");
       return;
     }
 
@@ -112,7 +112,7 @@
         if (widgetId !== null) { token = ''; window.turnstile.reset(widgetId); }
         submitButton.disabled = false;
         submitButton.innerHTML = originalLabel;
-        showError("Une erreur est survenue lors de l'envoi. Réessayez ou écrivez-moi à contact@rserenite.fr.");
+        showError("Une erreur est survenue lors de l'envoi. Réessayez ou utilisez le bouton « Préférer un e-mail ? » ci-dessous.");
       });
   });
 })();
