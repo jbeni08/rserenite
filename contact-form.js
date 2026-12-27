@@ -56,15 +56,16 @@
       return;
     }
 
+    var endpoint = SUPABASE_URL + '/functions/v1/contact-notification';
+
     submitButton.disabled = true;
     var originalLabel = submitButton.innerHTML;
     submitButton.textContent = 'Envoi en cours…';
 
-    fetch(SUPABASE_URL + '/rest/v1/contact_messages', {
+    fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Accept: 'application/vnd.pgrst.object+json',
         apikey: SUPABASE_ANON_KEY,
         Authorization: 'Bearer ' + SUPABASE_ANON_KEY
       },
@@ -72,6 +73,10 @@
     })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || data.ok !== true) throw new Error('bad payload');
         form.hidden = true;
         successBox.hidden = false;
         successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
