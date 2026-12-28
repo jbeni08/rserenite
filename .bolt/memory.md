@@ -20,8 +20,9 @@
 
 ## Decisions, constraints & rationale
 
-- Architecture : site statique branché sur Supabase depuis la page cliente ; table dédiée `contact`/messages avec RLS (insertion anonyme seule, aucune lecture/modification externe).
-- Évolution : le formulaire appelle désormais une Edge Function Supabase (au lieu d'écrire directement en base) qui enregistre le message puis envoie un e-mail de notification au propriétaire (nom, e-mail du visiteur en Reply-To, entreprise, téléphone, message).
+- Architecture : site statique branché sur Supabase depuis la page cliente ; table dédiée `contact_messages` avec RLS.
+- Évolution : le formulaire appelle une Edge Function Supabase (au lieu d'écrire directement en base) qui enregistre le message puis envoie un e-mail de notification au propriétaire (nom, e-mail du visiteur en Reply-To, entreprise, téléphone, message).
+- Sécurité durcie (décision du propriétaire) : la politique d'insertion anonyme a été supprimée et tous les droits (`anon`, `authenticated`) révoqués sur la table — plus aucun accès direct depuis le client. Seule la fonction serveur (clé de service, côté serveur uniquement) peut insérer. Vérifié et validé.
 - Robustesse côté fonction : nettoyage et limitation de taille des données, restriction d'origine à la requête ; si l'envoi d'e-mail échoue, le message reste enregistré en base.
 - L'envoi réel d'e-mails nécessite un compte Resend avec sa clé stockée dans le secrets Supabase — clé non encore configurée (ne jamais stocker de secrets dans le code ou la mémoire).
 - URL projet Supabase + clé publique anonyme : absentes localement, config dédiée avec emplacements réservés, censés être injectés au déploiement. Tant qu'ils manquent, le formulaire affiche l'invitation à écrire par e-mail.
