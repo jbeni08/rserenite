@@ -13,19 +13,34 @@
   var siteKey = window.TURNSTILE_SITE_KEY;
   var widgetId = null;
   var token = '';
+  var turnstileError = '';
   if (siteKey) {
     window.onTurnstileLoad = function () {
       widgetId = window.turnstile.render('#cf-turnstile', {
         sitekey: siteKey,
         language: 'fr',
-        callback: function (t) { token = t; },
+        callback: function (t) { token = t; turnstileError = ''; clearError(); },
+        'error-callback': function (code) {
+          token = '';
+          turnstileError = String(code);
+          showError(turnstileMessage());
+          return true;
+        },
         'expired-callback': function () { token = ''; }
       });
     };
     var script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
     script.async = true;
+    script.onerror = function () {
+      turnstileError = 'chargement';
+      showError(turnstileMessage());
+    };
     document.head.appendChild(script);
+  }
+
+  function turnstileMessage() {
+    return 'La vérification anti-robot ne fonctionne pas (code ' + turnstileError + '). Utilisez le bouton « Préférer un e-mail ? » ci-dessous.';
   }
 
   function showError(message) {
@@ -72,7 +87,7 @@
     }
 
     if (siteKey && !token) {
-      showError('Merci de patienter pendant la vérification anti-robot, puis réessayez.');
+      showError(turnstileError ? turnstileMessage() : 'Merci de patienter pendant la vérification anti-robot, puis réessayez.');
       return;
     }
     fields.token = token;
