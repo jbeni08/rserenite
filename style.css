@@ -339,3 +339,14 @@ body, .site-header { background: #FBF9F4; color: var(--ink); }
 @media (max-width: 640px) { .contact-form .button { width: 100%; } }
 
 [hidden]{display:none!important}
+
+/* Accueil : espace entre l’encart vert foncé et le logo du bas de page */
+.site-footer.footer-espace { margin-top: 40px; }
+
+/* À propos, Services et Contact : espace réduit de moitié sous l’introduction */
+.page-intro.intro-resserree { padding-bottom: 28px; }
+.intro-resserree + .rs > section:first-child > .rs-w { padding-top: 32px; }
+
+/* Services : cadre de droite des étapes légèrement moins large, aligné à droite */
+@media (min-width: 801px) { .rs-step { grid-template-columns: minmax(0, 1fr) min(432px, 44%); } }
+.intro-resserree > h1:last-child { margin-bottom: 11px; }
