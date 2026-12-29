@@ -2,6 +2,13 @@
   var form = document.getElementById('contact-form');
   if (!form) return;
 
+  // Présélection du besoin selon la page d'origine (/contact?besoin=repondre)
+  var need = document.getElementById('cf-need');
+  var wanted = new URLSearchParams(window.location.search).get('besoin');
+  if (need && wanted && need.querySelector('option[value="' + encodeURIComponent(wanted) + '"]')) {
+    need.value = wanted;
+  }
+
   var SUPABASE_URL = window.SUPABASE_URL;
   var SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY;
 
@@ -76,6 +83,8 @@
       return;
     }
     fields.token = token;
+    // Le besoin choisi est ajouté en tête du message (aucun changement côté serveur)
+    if (need) fields.message = 'Besoin : ' + need.options[need.selectedIndex].text + '\n\n' + fields.message;
 
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
       showError("L'envoi n'est pas encore configuré. Utilisez le bouton « Préférer un e-mail ? » ci-dessous.");

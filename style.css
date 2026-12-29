@@ -350,3 +350,13 @@ body, .site-header { background: #FBF9F4; color: var(--ink); }
 /* Services : cadre de droite des étapes légèrement moins large, aligné à droite */
 @media (min-width: 801px) { .rs-step { grid-template-columns: minmax(0, 1fr) min(432px, 44%); } }
 .intro-resserree > h1:last-child { margin-bottom: 11px; }
+
+/* Offres : sous-menu et liens */
+.nav-item { position: relative; }
+.nav-sub { display: none; position: absolute; top: 100%; left: -18px; min-width: 170px; flex-direction: column; padding: 6px 18px; background: #FBF9F4; border: 1px solid var(--line); box-shadow: 0 14px 20px rgba(26,46,75,.07); }
+.nav-item:hover .nav-sub, .nav-item:focus-within .nav-sub { display: flex; }
+.mobile-nav a.sub { padding-left: 20px; }
+.rs a.rs-link { color: var(--sage-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.rs-steps .rs-result { margin-top: auto; }
+.form-field select { width: 100%; background: #FBF9F4; border: 1px solid #6E8F7E; padding: 13px 14px; border-radius: 3px; font-size: 16px; color: var(--ink); min-height: 46px; }
+.footer-top nav { flex-wrap: wrap; }
