@@ -360,3 +360,5 @@ body, .site-header { background: #FBF9F4; color: var(--ink); }
 .rs-steps .rs-result { margin-top: auto; }
 .form-field select { width: 100%; background: #FBF9F4; border: 1px solid #6E8F7E; padding: 13px 14px; border-radius: 3px; font-size: 16px; color: var(--ink); min-height: 46px; }
 .footer-top nav { flex-wrap: wrap; }
+.footer-top p { max-width: 34ch; }
+.nav-sub a { white-space: nowrap; }
