@@ -362,3 +362,14 @@ body, .site-header { background: #FBF9F4; color: var(--ink); }
 .footer-top nav { flex-wrap: wrap; }
 .footer-top p { max-width: 34ch; }
 .nav-sub a { white-space: nowrap; }
+
+/* Tableaux de tarifs annuels */
+.rs-table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--sage); font-size: 16px; line-height: 1.5; }
+.rs-table th, .rs-table td { text-align: left; vertical-align: top; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 700px) {
+  .rs-table, .rs-table tbody, .rs-table tr, .rs-table th, .rs-table td { display: block; }
+  .rs-table thead { display: none; }
+  .rs-table tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .rs-table th, .rs-table td { border: 0; padding: 3px 0; }
+  .rs-table td::before { content: attr(data-label) " : "; font-weight: 600; }
+}
