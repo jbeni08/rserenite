@@ -373,3 +373,21 @@ body, .site-header { background: #FBF9F4; color: var(--ink); }
   .rs-table th, .rs-table td { border: 0; padding: 3px 0; }
   .rs-table td::before { content: attr(data-label) " : "; font-weight: 600; }
 }
+
+/* Alignements : en-tête, contenu, encarts verts et pied de page sur la même colonne */
+.site-header { max-width: none; padding-left: max(20px, calc((100% - 1000px) / 2)); padding-right: max(20px, calc((100% - 1000px) / 2)); }
+main .contact-cta.section-rail, body > .site-footer { width: calc(100% - 40px); max-width: 1000px; margin-left: auto; margin-right: auto; }
+
+/* Espacement avant les titres placés à la suite d’un autre bloc */
+.rs-w > h2:not(:first-child):not(.rs-label + h2) { margin-top: 40px; }
+
+/* Cartes des offres : rubriques alignées d’une carte à l’autre, tarif de départ mis en avant */
+.rs-steps.rs-offers { row-gap: 0; }
+.rs-steps.rs-offers > li { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 12px; margin-bottom: 20px; align-content: start; }
+.rs-offers .rs-price { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; color: var(--quiet); }
+.rs-offers .rs-price strong { display: block; font-size: 1.9rem; line-height: 1.25; color: var(--ink); font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+.rs-offers .rs-result { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+.rs-offers .rs-result p { font-size: inherit; }
+.rs-offers .rs-link { align-self: end; }
+/* Pied de page : les huit liens tiennent sur une ligne sur grand écran */
+@media (min-width: 1040px) { .footer-top nav { gap: 18px; flex-wrap: nowrap; white-space: nowrap; } .footer-top p { max-width: 28ch; } }
