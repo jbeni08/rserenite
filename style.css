@@ -391,3 +391,21 @@ main .contact-cta.section-rail, body > .site-footer { width: calc(100% - 40px); 
 .rs-offers .rs-link { align-self: end; }
 /* Pied de page : les huit liens tiennent sur une ligne sur grand écran */
 @media (min-width: 1040px) { .footer-top nav { gap: 18px; flex-wrap: nowrap; white-space: nowrap; } .footer-top p { max-width: 28ch; } }
+
+/* Accueil : reperes de parcours et exemple atelier */
+.mq-band{background:#122b24;color:#F6F3EC;border-top:4px solid #8a9ba8}
+.mq-band ul{list-style:none;margin:0 auto;padding:34px 24px;max-width:1040px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.mq-band li{border-left:1px solid #3d5a51;padding-left:18px}
+.mq-band strong{display:block;font-family:Inter,system-ui,sans-serif;font-size:28px;line-height:1.2;color:#fff;margin-bottom:6px}
+.mq-band span{font-size:14px;line-height:1.5;color:#c8d6cf}
+.mq-ex+section>.rs-w{padding-top:64px}
+.mq-ex{background:#122b24;color:#F6F3EC;padding:64px 0}
+.mq-in{max-width:1040px;margin:0 auto;padding:0 24px}
+.mq-ex p{color:#c8d6cf;max-width:640px}
+.mq-ex h2{color:#fff;margin:8px 0 14px}
+.mq-ex .mq-k{color:#aebdc9;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700;margin:0}
+.mq-ex ol{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.mq-ex li{border-top:3px solid #8a9ba8;background:#1b3a31;padding:18px 14px;font-weight:600;font-size:15px;line-height:1.4;color:#fff}
+.mq-ex li b{display:block;color:#aebdc9;font-size:12px;margin-bottom:10px}
+.mq-ex .mq-end{margin:24px 0 0;color:#fff;font-weight:600}
+@media(max-width:800px){.mq-band ul{grid-template-columns:1fr 1fr;gap:22px}.mq-band strong{font-size:22px}.mq-ex ol{grid-template-columns:1fr}}
